@@ -1,0 +1,26 @@
+[Default Applications]
+text/html=google-chrome.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+image/png=feh.desktop
+text/plain=nvim.desktop
+image/jpeg=feh.desktop
+image/gif=feh.desktop
+image/webp=feh.desktop
+video/matroska=mpv.desktop
+video/x-matroska=mpv.desktop
+video/mp4=mpv.desktop
+video/webm=mpv.desktop
+video/quicktime=mpv.desktop
+video/x-msvideo=mpv.desktop
+application/zip=extract-here.desktop
+application/x-tar=extract-here.desktop
+application/x-compressed-tar=extract-here.desktop
+application/x-bzip2-compressed-tar=extract-here.desktop
+application/x-xz-compressed-tar=extract-here.desktop
+application/x-zstd-compressed-tar=extract-here.desktop
+application/x-7z-compressed=extract-here.desktop
+application/vnd.rar=extract-here.desktop
+application/gzip=extract-here.desktop

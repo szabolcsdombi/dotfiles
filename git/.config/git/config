@@ -1,0 +1,11 @@
+[user]
+	name = Szabolcs Dombi
+	email = szabolcs@szabolcsdombi.com
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[diff]
+	algorithm = histogram
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/

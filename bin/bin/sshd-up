@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ ! -f "$PREFIX/etc/ssh/ssh_host_ed25519_key" ]; then
+  ssh-keygen -A
+fi
+exec "$(command -v sshd)" -D -e -f /dev/null -p 9000 -o AddressFamily=inet -o PidFile=none -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o AuthenticationMethods=publickey -o "Subsystem sftp internal-sftp"

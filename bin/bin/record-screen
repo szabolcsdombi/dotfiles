@@ -1,0 +1,11 @@
+#!/bin/sh
+t=${1:-3}
+mkdir -p ~/screenshots
+f="$HOME/screenshots/$(date +%Y-%m-%d-%H-%M-%S).mp4"
+tmp="/tmp/record-screen-$$.mkv"
+size=$(xdpyinfo | awk '/dimensions/ { print $2 }')
+
+ffmpeg -loglevel error -f x11grab -framerate 30 -video_size "$size" -i "$DISPLAY" -t "$t" -c:v libx264 -preset ultrafast -qp 0 "$tmp"
+ffmpeg -loglevel error -i "$tmp" -c:v libx264 -preset veryfast -crf 18 -g 30 -pix_fmt yuv420p "$f"
+rm "$tmp"
+[ "$(notify-send -A default=open "recorded ${t}s" "$f")" = default ] && xdg-open "$f"

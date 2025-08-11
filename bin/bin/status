@@ -1,0 +1,26 @@
+#!/bin/sh
+dev=$(ip route get 1.1.1.1 | awk '{for (i = 1; i < NF; i++) if ($i == "dev") { print $(i + 1); exit }}')
+
+read -r _ u1 n1 s1 i1 w1 q1 sq1 st1 _ < /proc/stat
+rx1=$(cat /sys/class/net/$dev/statistics/rx_bytes)
+tx1=$(cat /sys/class/net/$dev/statistics/tx_bytes)
+sleep 0.5
+read -r _ u2 n2 s2 i2 w2 q2 sq2 st2 _ < /proc/stat
+rx2=$(cat /sys/class/net/$dev/statistics/rx_bytes)
+tx2=$(cat /sys/class/net/$dev/statistics/tx_bytes)
+
+busy=$(( (u2 + n2 + s2 + q2 + sq2 + st2) - (u1 + n1 + s1 + q1 + sq1 + st1) ))
+idle=$(( (i2 + w2) - (i1 + w1) ))
+cpu=$(( 100 * busy / (busy + idle) ))
+
+ram=$(free -m | awk '/^Mem/ { printf "%.1f/%.0fG", $3 / 1024, $2 / 1024 }')
+bat=$(cat /sys/class/power_supply/BAT*/capacity)
+batst=$(cat /sys/class/power_supply/BAT*/status)
+down=$(( (rx2 - rx1) * 2 / 1024 ))
+up=$(( (tx2 - tx1) * 2 / 1024 ))
+ssid=$(nmcli -t -f NAME,DEVICE connection show --active | awk -F: -v d="$dev" '$2 == d { print $1 }')
+
+notify-send -r 7777 -t 0 "$(date '+%Y-%m-%d %H:%M')" "cpu  $cpu%
+ram  $ram
+bat  $bat% $batst
+net  $ssid ↓${down}K ↑${up}K"

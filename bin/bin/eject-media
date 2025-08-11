@@ -1,0 +1,8 @@
+#!/bin/sh
+sync
+lsblk -rpno NAME,HOTPLUG,FSTYPE,MOUNTPOINT | awk '$2 == 1 && $4 != "" { print $1 }' | while read -r d; do
+  udisksctl unmount -b "$d"
+done
+lsblk -rpdno NAME,HOTPLUG | awk '$2 == 1 { print $1 }' | while read -r d; do
+  udisksctl power-off -b "$d"
+done

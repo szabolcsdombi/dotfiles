@@ -1,0 +1,81 @@
+exec --no-startup-id picom --config ~/.config/picom/picom.conf
+exec --no-startup-id dunst
+
+font pango:RobotoMono Nerd Font Mono 12
+
+client.focused #000000 #000000 #ffffff #000000 #000000
+client.focused_inactive #000000 #000000 #888888 #000000 #000000
+client.unfocused #000000 #000000 #888888 #000000 #000000
+client.urgent #000000 #000000 #ffffff #000000 #000000
+
+floating_modifier Mod4
+tiling_drag modifier
+default_orientation horizontal
+
+bindcode 191 exec --no-startup-id sh -c '[ "$(printf "no\nyes" | dmenu -l 2 -p shutdown? -fn "RobotoMono Nerd Font Mono-12" -nb "#292e42" -nf "#c0caf5" -sb "#f7768e" -sf "#1a1b26")" = yes ] && shutdown now'
+
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +0.5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -0.5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
+bindsym Mod4+t exec --no-startup-id ghostty --x11-instance-name=floating-terminal
+bindsym Mod4+p exec --no-startup-id ghostty --x11-instance-name=floating-terminal -e ~/venv/bin/python3
+bindsym Mod4+n exec --no-startup-id ghostty --x11-instance-name=floating-terminal -e nvim -i NONE notes.md
+bindsym Mod4+e exec --no-startup-id thunar
+bindsym Mod4+s exec --no-startup-id ~/bin/status
+
+bindsym Mod4+space exec --no-startup-id dmenu_run -i -l 10 -p run -fn "RobotoMono Nerd Font Mono-12" -nb "#292e42" -nf "#c0caf5" -sb "#7aa2f7" -sf "#1a1b26"
+
+bindsym Mod4+f fullscreen toggle
+bindsym Mod4+q kill
+
+bindsym Mod4+w floating enable, border pixel 2, resize set 1920 1080, move position center
+bindsym Mod4+Shift+w floating enable, border pixel 2, resize set 1120 360, move position 1410 30
+bindsym Mod4+Ctrl+w floating disable, border pixel 0
+
+bindsym Mod4+grave focus output next
+bindsym Mod4+Shift+grave move container to output next
+
+bindsym Mod4+h move scratchpad
+bindsym Mod4+Shift+h scratchpad show
+
+bindsym --release Print exec --no-startup-id ~/bin/screenshot
+bindsym --release Shift+Print exec --no-startup-id ~/bin/screenshot full
+bindsym --release Ctrl+Print exec --no-startup-id ~/bin/record-screen
+
+bindsym Mod4+1 exec --no-startup-id i3-msg workspace number 1 && ps -C ghostty -o cmd | grep x11-instance-name=main-terminal || ghostty --x11-instance-name=main-terminal -e sh -c 'tmux new-session -A -s main'
+bindsym Mod4+2 exec --no-startup-id i3-msg workspace number 2 && ps -C chrome -o cmd | grep class=main-browser || google-chrome-stable --class=main-browser
+bindsym Mod4+3 workspace number 3
+bindsym Mod4+4 workspace number 4
+bindsym Mod4+5 workspace number 5
+bindsym Mod4+6 workspace number 6
+bindsym Mod4+7 workspace number 7
+bindsym Mod4+8 workspace number 8
+bindsym Mod4+9 workspace number 9
+
+bindsym Mod4+Shift+1 move container to workspace number 1; workspace number 1
+bindsym Mod4+Shift+2 move container to workspace number 2; workspace number 2
+bindsym Mod4+Shift+3 move container to workspace number 3; workspace number 3
+bindsym Mod4+Shift+4 move container to workspace number 4; workspace number 4
+bindsym Mod4+Shift+5 move container to workspace number 5; workspace number 5
+bindsym Mod4+Shift+6 move container to workspace number 6; workspace number 6
+bindsym Mod4+Shift+7 move container to workspace number 7; workspace number 7
+bindsym Mod4+Shift+8 move container to workspace number 8; workspace number 8
+bindsym Mod4+Shift+9 move container to workspace number 9; workspace number 9
+
+default_border pixel 0
+default_floating_border pixel 0
+
+for_window [instance="main-terminal"] move to workspace 1
+for_window [class="main-browser"] move to workspace 2
+
+for_window [instance="floating-terminal"] floating enable, border pixel 2, resize set 1920 1080, move position center
+for_window [window_role="GtkFileChooserDialog"] floating enable, border pixel 2, resize set 1920 1080, move position center
+for_window [class="Thunar"] floating enable, border pixel 2, resize set 1920 1080, move position center
+for_window [class="feh"] floating enable, border pixel 2, resize set 1920 1080, move position center
+for_window [class="mpv"] floating enable, border pixel 2, resize set 1920 1080, move position center
+for_window [class="pavucontrol"] floating enable, border pixel 2, move position center

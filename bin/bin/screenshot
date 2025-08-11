@@ -1,0 +1,8 @@
+#!/bin/sh
+mkdir -p ~/screenshots
+f="$HOME/screenshots/$(date +%Y-%m-%d-%H-%M-%S).png"
+opt=-s
+if [ "$1" = full ]; then
+  opt=
+fi
+maim $opt "$f" && xclip -selection clipboard -t image/png "$f"

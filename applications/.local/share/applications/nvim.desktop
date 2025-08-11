@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=nvim
+Icon=nvim
+Exec=ghostty --x11-instance-name=floating-terminal --title=nvim -e nvim -i NONE %f
+Terminal=false
+MimeType=text/plain;

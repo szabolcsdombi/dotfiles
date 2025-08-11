@@ -1,0 +1,4 @@
+#!/bin/sh
+c=$(sudo tcpdump -i any -nlqt -c 1 'icmp[icmptype] == icmp-echo' 2> /dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "IP") { print "ssh -p 9000 " $(i + 1); exit } }')
+echo "$c"
+[ "$(notify-send -A default=copy "ping" "$c")" = default ] && printf %s "$c" | xclip -selection clipboard
