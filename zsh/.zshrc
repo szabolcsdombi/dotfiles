@@ -49,6 +49,7 @@ alias l='ls -lah'
 alias grep='grep --color=auto'
 alias lg='lazygit'
 alias venv='source ~/venv/bin/activate'
+alias python='python3'
 alias chrome-update='(cd /tmp && rm -rf google-chrome && git clone https://aur.archlinux.org/google-chrome.git && cd google-chrome && makepkg -si)'
 
 if [[ -d ~/bin ]]; then

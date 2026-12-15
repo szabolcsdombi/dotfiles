@@ -43,6 +43,7 @@ bindsym Mod4+Shift+grave move container to output next
 bindsym Mod4+h move scratchpad
 bindsym Mod4+Shift+h scratchpad show
 
+bindsym --release Mod4+z exec --no-startup-id ~/bin/screenshot
 bindsym --release Print exec --no-startup-id ~/bin/screenshot
 bindsym --release Shift+Print exec --no-startup-id ~/bin/screenshot full
 bindsym --release Ctrl+Print exec --no-startup-id ~/bin/record-screen
